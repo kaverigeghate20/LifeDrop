@@ -1,47 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Nearby Donors - LifeDrop</title>
-
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Location Map | LifeDrop</title>
 
     <link rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            background: #fff5f5;
+            background: #fff5f7;
+            color: #34252b;
         }
 
         header {
-            background: #c9184a;
-            padding: 15px;
+            background: #b5123b;
             color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        h1 {
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
             text-align: center;
+            padding: 35px 15px;
+            background: linear-gradient(135deg, #ffe0e8, #fff8f8);
+        }
+
+        .hero h1 {
+            color: #a20d35;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #76666c;
+        }
+
+        .map-container {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .map-card {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(100,0,30,0.10);
         }
 
         #map {
-            height: 500px;
-            margin: 20px;
+            height: 520px;
+            width: 100%;
+            border-radius: 13px;
+            z-index: 1;
+        }
+
+        .info {
+            text-align: center;
+            padding: 20px;
+            margin-top: 18px;
+            background: #fff0f4;
             border-radius: 12px;
-        }
-
-        a {
-            display: block;
-            text-align: center;
-            color: #c9184a;
-            margin: 20px;
-        }
-
-        #message {
-            text-align: center;
-            color: #c9184a;
+            color: #a20d35;
             font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #b5123b;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background: #850b2b;
+        }
+
+        .bottom {
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer {
+            background: #28151d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            #map {
+                height: 420px;
+            }
         }
     </style>
 </head>
@@ -50,27 +133,45 @@
 
 <header>
     <h2>❤️ LifeDrop</h2>
+    <a href="/">Home</a>
 </header>
 
-<h1>Nearby Blood Donors</h1>
+<section class="hero">
+    <h1>📍 Donor Location Map</h1>
+    <p>Find registered blood donors and their locations.</p>
+</section>
 
-<div id="map"></div>
+<div class="map-container">
 
-<p id="message"></p>
+    <div class="map-card">
+        <div id="map"></div>
+    </div>
 
-<a href="/">Back to Home</a>
+    <div class="info" id="message">
+        Loading donor locations...
+    </div>
+
+    <div class="bottom">
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+</div>
+
+<footer>
+    ❤️ LifeDrop | Donate Blood, Save Lives.
+</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-// Donor data from Python
+// Donor data from Flask
 const donors = {{ donors | tojson }};
 
 // Create map
 const map = L.map('map').setView([20.5937, 78.9629], 5);
 
-// OpenStreetMap
+// Add OpenStreetMap
 L.tileLayer(
     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
@@ -78,8 +179,9 @@ L.tileLayer(
     }
 ).addTo(map);
 
-// Store donor locations
+// Store valid locations
 const locations = [];
+let markerCount = 0;
 
 // Display donor markers
 donors.forEach(function(donor) {
@@ -87,19 +189,30 @@ donors.forEach(function(donor) {
     const lat = Number(donor.latitude);
     const lon = Number(donor.longitude);
 
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    if (!Number.isFinite(lat) ||
+        !Number.isFinite(lon)) {
         return;
     }
 
     const marker = L.marker([lat, lon]).addTo(map);
 
-    marker.bindPopup(
-        "<b>Name:</b> " + donor.name +
-        "<br><b>Blood Group:</b> " + donor.blood +
-        "<br><b>City:</b> " + donor.city
-    );
+    const popup = document.createElement("div");
+
+    const name = document.createElement("b");
+    name.textContent = "Name: " + donor.name;
+
+    const blood = document.createElement("p");
+    blood.textContent = "Blood Group: " + donor.blood;
+
+    const city = document.createElement("p");
+    city.textContent = "City: " + donor.city;
+
+    popup.append(name, blood, city);
+
+    marker.bindPopup(popup);
 
     locations.push([lat, lon]);
+    markerCount++;
 
 });
 
@@ -111,7 +224,7 @@ if (locations.length > 0) {
     });
 
     document.getElementById("message").innerText =
-        donors.length + " donor location(s) found.";
+        markerCount + " donor location(s) found ❤️";
 
 } else {
 

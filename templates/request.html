@@ -5,33 +5,148 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emergency Blood Request - LifeDrop</title>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f5;
+            color: #333;
+        }
+
+        header {
+            background: #c62828;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #c62828;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #c62828;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a71919;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #c62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #fff0f0;
+            padding: 12px;
+            border-radius: 8px;
+            color: #9b2222;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <h2>❤️ LifeDrop</h2>
-    <p>Emergency Blood Request</p>
+    <p>Emergency Blood Donation Network</p>
 </header>
 
-<section class="about">
+<div class="container">
 
-    <h1>Request Blood</h1>
-    <p>Fill the details to request blood.</p>
+    <h1>🩸 Request Blood</h1>
+    <p class="subtitle">Fill in the details to request blood.</p>
+
+    <p class="note">
+        Your request can help connect you with potential blood donors.
+    </p>
 
     <form action="/request" method="POST">
 
-        <label>Your Name:</label><br>
-        <input type="text" name="name" required>
-        <br><br>
+        <label>Your Name:</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
 
-        <label>Phone Number:</label><br>
-        <input type="tel" name="phone" required>
-        <br><br>
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" placeholder="Enter phone number" required>
 
-        <label>Blood Group:</label><br>
+        <label>Blood Group:</label>
         <select name="blood" required>
             <option value="">Select Blood Group</option>
             <option>A+</option>
@@ -43,33 +158,26 @@
             <option>AB+</option>
             <option>AB-</option>
         </select>
-        <br><br>
 
-        <label>City:</label><br>
-        <input type="text" name="city" required>
-        <br><br>
+        <label>City:</label>
+        <input type="text" name="city" placeholder="Enter your city" required>
 
-        <label>Hospital Name:</label><br>
-        <input type="text" name="hospital" required>
-        <br><br>
+        <label>Hospital Name:</label>
+        <input type="text" name="hospital" placeholder="Enter hospital name" required>
 
-        <label>Blood Units Required:</label><br>
-        <input type="number" name="units" min="1" required>
-        <br><br>
+        <label>Blood Units Required:</label>
+        <input type="number" name="units" min="1" placeholder="Enter number of units" required>
 
-        <label>Additional Details:</label><br>
-        <textarea name="details"></textarea>
-        <br><br>
+        <label>Additional Details:</label>
+        <textarea name="details" placeholder="Enter any additional information"></textarea>
 
-        <button type="submit">
-            Submit Blood Request
-        </button>
+        <button type="submit">Submit Blood Request</button>
 
     </form>
 
-    <a href="/">Back to Home</a>
+    <a href="/" class="back">← Back to Home</a>
 
-</section>
+</div>
 
 </body>
 </html>

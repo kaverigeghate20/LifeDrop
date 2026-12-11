@@ -3,51 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - LifeDrop</title>
+    <title>LifeDrop Admin Dashboard</title>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f5;
+            color: #333;
+        }
+
+        header {
+            background: #c62828;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header p {
+            width: 100%;
+            margin: 0;
+        }
+
+        .logout {
+            background: white;
+            color: #c62828;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #c62828;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #c62828;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #c62828;
+            margin-top: 0;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #c62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-    <h2>❤️ LifeDrop Admin</h2>
-    <a href="/admin-logout" class="btn">🚪 Logout</a>
-    <p>Blood Donation Network</p>
+    <div>
+        <h2>❤️ LifeDrop Admin</h2>
+        <p>Blood Donation Network</p>
+    </div>
+
+    <a href="/admin-logout" class="logout">🚪 Logout</a>
 </header>
 
-<section class="about">
+<div class="container">
 
-    <h1>Admin Dashboard</h1>% if requests %}
-    
-    <h2>Emergency Blood Requests</h2>
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Manage Emergency Blood Requests</p>
+
+    <h2>🩸 Emergency Blood Requests</h2>
 
     {% if requests %}
 
         {% for item in requests %}
 
         <div class="card">
-            <h3>{{ item.name }}</h3>
 
-            <p>Blood Group: {{ item.blood }}</p>
-            <p>City: {{ item.city }}</p>
-            <p>Hospital: {{ item.hospital }}</p>
-            <p>Blood Units: {{ item.units }}</p>
-            <p>Details: {{ item.details }}</p>
+            <h3>👤 {{ item.name }}</h3>
+
+            <p><strong>Blood Group:</strong> {{ item.blood }}</p>
+            <p><strong>City:</strong> {{ item.city }}</p>
+            <p><strong>Hospital:</strong> {{ item.hospital }}</p>
+            <p><strong>Blood Units:</strong> {{ item.units }}</p>
+            <p><strong>Phone:</strong> {{ item.phone }}</p>
+            <p><strong>Details:</strong> {{ item.details }}</p>
+
         </div>
 
         {% endfor %}
 
     {% else %}
 
-        <p>No blood requests available.</p>
+        <div class="empty">
+            <h3>No Blood Requests Available</h3>
+            <p>Emergency requests will appear here.</p>
+        </div>
 
     {% endif %}
 
-    <a href="/">Back to Home</a>
+    <a href="/" class="back">← Back to Home</a>
 
-</section>
+</div>
 
 </body>
 </html>

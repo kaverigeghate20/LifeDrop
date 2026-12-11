@@ -3,10 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeDrop - Blood Donation Network</title>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <title>LifeDrop | Donate Blood, Save Lives</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f8;
+            color: #29212a;
+        }
+
+        header {
+            background: #b5123b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h2 {
+            font-size: 28px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 85px 8%;
+            text-align: center;
+            background: linear-gradient(135deg, #ffe1e8, #fff8f8);
+        }
+
+        .hero .tag {
+            color: #b5123b;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            color: #a20d35;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #59464c;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 28px;
+            background: #b5123b;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #850b2b;
+            transform: translateY(-3px);
+        }
+
+        .section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            color: #a20d35;
+            margin-bottom: 12px;
+        }
+
+        .section-intro {
+            color: #70636a;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 18px;
+            box-shadow: 0 5px 22px rgba(120, 20, 50, 0.09);
+            border: 1px solid #f4dce3;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 28px rgba(120, 20, 50, 0.15);
+        }
+
+        .card .emoji {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #a20d35;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #70636a;
+            line-height: 1.6;
+            min-height: 50px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 22px;
+            background: #b5123b;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #850b2b;
+        }
+
+        .message {
+            background: #b5123b;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .message h2 {
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        footer {
+            background: #28151d;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .hero {
+                padding: 60px 6%;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -16,61 +192,79 @@
     <p>Blood Donation Network</p>
 </header>
 
-<section class="about">
+<section class="hero">
+    <div class="tag">❤️ Every Drop Counts</div>
 
-    <h1>Welcome to LifeDrop</h1>
-
-    <p>
-        Donate Blood, Save Lives.
-        Find blood donors easily with LifeDrop.
-    </p>
-
-    <div class="card">
-        <h3>🩸 Donor Registration</h3>
-        <p>Register yourself as a blood donor.</p>
-        <a href="/register" class="btn">
-            Register Now
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>🔍 Find Blood Donors</h3>
-        <p>Search donors by blood group and city.</p>
-        <a href="/search" class="btn">
-            Find Donors
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>📍 Donor Location Map</h3>
-        <p>View registered donors on the map.</p>
-        <a href="/map" class="btn">
-            View Map
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>📍 Find Nearest Donors</h3>
-        <p>Find nearby blood donors using GPS.</p>
-        <a href="/nearest-form" class="btn">
-            Find Nearby Donors
-        </a>
-    </div>
-<div class="card">
-    <h3>🚨 Emergency Blood Request</h3>
+    <h1>Donate Blood, Save Lives.</h1>
 
     <p>
-        Request blood during an emergency.
+        A small act of kindness can make a big difference.
+        Find blood donors, connect with people nearby
+        and help save precious lives with LifeDrop.
     </p>
 
-    <a href="/request" class="btn">
-        Request Blood
+    <a href="/register" class="hero-btn">
+        Become a Donor ❤️
     </a>
-</div>
+</section>
+
+<section class="section">
+    <h2>Explore LifeDrop</h2>
+
+    <p class="section-intro">
+        Everything you need to connect blood donors.
+    </p>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="emoji">🩸</div>
+            <h3>Donor Registration</h3>
+            <p>Register yourself and become a lifesaver.</p>
+            <a href="/register" class="btn">Register Now</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔍</div>
+            <h3>Find Blood Donors</h3>
+            <p>Search registered donors by blood group and city.</p>
+            <a href="/search" class="btn">Find Donors</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📍</div>
+            <h3>Donor Location Map</h3>
+            <p>View donor locations on an interactive map.</p>
+            <a href="/map" class="btn">View Map</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧭</div>
+            <h3>Nearest Donors</h3>
+            <p>Find nearby donors using your GPS location.</p>
+            <a href="/nearest-form" class="btn">Find Nearby</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚨</div>
+            <h3>Emergency Blood Request</h3>
+            <p>Submit a blood request during an emergency.</p>
+            <a href="/request" class="btn">Request Blood</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="message">
+    <h2>Be Someone's Reason to Smile ❤️</h2>
+    <p>Donate Blood. Share Hope. Save Lives.</p>
 </section>
 
 <footer>
-    <p>❤️ LifeDrop | Donate Blood, Save Lives</p>
+    <h3>❤️ LifeDrop</h3>
+    <p>Blood Donation Network</p>
+    <p>Made with ❤️ to help save lives.</p>
+    <p>© 2026 LifeDrop. All Rights Reserved.</p>
 </footer>
 
 </body>

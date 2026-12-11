@@ -1,142 +1,312 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Donor Registration - LifeDrop</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration | LifeDrop</title>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f7;
+            color: #34252b;
+        }
+
+        header {
+            background: #b5123b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 0 18px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(100, 0, 30, 0.10);
+        }
+
+        .form-box h1 {
+            text-align: center;
+            color: #a20d35;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #76666c;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 17px 0 8px;
+        }
+
+        input:not([type="checkbox"]), select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e6cbd4;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: #fffafb;
+        }
+
+        input:focus, select:focus {
+            border-color: #b5123b;
+            box-shadow: 0 0 0 3px #fce4eb;
+        }
+
+        .location-box {
+            margin-top: 28px;
+            padding: 20px;
+            background: #fff3f5;
+            border: 1px solid #f1d3dd;
+            border-radius: 14px;
+        }
+
+        .location-box h3 {
+            color: #a20d35;
+            margin-bottom: 10px;
+        }
+
+        .location-box p {
+            color: #76666c;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .consent input {
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 17px;
+            border: none;
+            border-radius: 10px;
+            background: #b5123b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #850b2b;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            margin-top: 25px;
+        }
+
+        #locationStatus {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .message {
+            text-align: center;
+            color: #168447;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            background: #28151d;
+            color: white;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 500px) {
+            .form-box {
+                padding: 23px 18px;
+            }
+
+            header {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <h2>❤️ LifeDrop</h2>
-    <nav>
-        <a href="/">Home</a>
-    </nav>
+    <a href="/">Home</a>
 </header>
 
-<section class="form-section">
+<div class="container">
 
-    <h1>Donor Registration</h1>
+    <div class="form-box">
 
-    <p>Register yourself and help save lives!</p>
+        <h1>Become a Blood Donor 🩸</h1>
 
-    {% if message %}
-        <h3>{{ message }}</h3>
-    {% endif %}
+        <p class="subtitle">
+            Your one donation can help save a life.
+        </p>
 
-    <form method="POST">
+        {% if message %}
+            <h3 class="message">{{ message }}</h3>
+        {% endif %}
 
-        <label>Full Name</label>
-        <input type="text" name="name"
-        placeholder="Enter your name" required>
+        <form method="POST">
 
-        <label>Age</label>
-        <input type="number" name="age"
-        min="18" max="65" required>
+            <label>Full Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter your full name" required>
 
-        <label>Mobile Number</label>
-        <input type="tel" name="phone"
-        pattern="[0-9]{10}"
-        placeholder="Enter 10 digit mobile number"
-        required>
+            <label>Age</label>
+            <input type="number" name="age"
+                   min="18" max="65"
+                   placeholder="Enter your age" required>
 
-        <label>Blood Group</label>
-        <select name="blood" required>
-            <option value="">Select Blood Group</option>
-            <option>A+</option>
-            <option>A-</option>
-            <option>B+</option>
-            <option>B-</option>
-            <option>O+</option>
-            <option>O-</option>
-            <option>AB+</option>
-            <option>AB-</option>
-        </select>
+            <label>Mobile Number</label>
+            <input type="tel" name="phone"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   placeholder="Enter 10 digit mobile number" required>
 
-        <label>City</label>
-        <input type="text" name="city"
-        placeholder="Enter your city" required>
+            <label>Blood Group</label>
+            <select name="blood" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
 
-        <hr>
+            <label>City</label>
+            <input type="text" name="city"
+                   placeholder="Enter your city" required>
 
-<h3>📍 Donor Location</h3>
+            <div class="location-box">
 
-<p>Share your approximate location (optional).</p>
+                <h3>📍 Donor Location</h3>
 
-<label>
-    <input type="checkbox"
-    name="location_consent"
-    value="yes"
-    id="locationConsent">
+                <p>
+                    Share your approximate location to help
+                    people find nearby donors. This is optional.
+                </p>
 
-    I agree to share my approximate location.
-</label>
+                <label class="consent">
+                    <input type="checkbox"
+                           name="location_consent"
+                           value="yes"
+                           id="locationConsent">
+                    <span>I agree to share my approximate location.</span>
+                </label>
 
-<input type="hidden" name="latitude" id="latitude">
-<input type="hidden" name="longitude" id="longitude">
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
 
-<button type="button" onclick="getLocation()">
-    Use My Current Location
-</button>
+                <button type="button" onclick="getLocation()">
+                    📍 Use My Current Location
+                </button>
 
-<p id="locationStatus"></p>
+                <p id="locationStatus"></p>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register Now ❤️
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    ❤️ LifeDrop | Donate Blood, Save Lives.
+</footer>
 
 <script>
 function getLocation() {
 
-    const consent =
-    document.getElementById("locationConsent");
-
-    const status =
-    document.getElementById("locationStatus");
+    const consent = document.getElementById("locationConsent");
+    const status = document.getElementById("locationStatus");
 
     if (!consent.checked) {
-        status.innerText =
-        "Please give location consent first.";
+        status.innerText = "Please give location consent first.";
         return;
     }
 
     if (navigator.geolocation) {
 
-        status.innerText = "Getting location...";
+        status.innerText = "Getting your location...";
 
         navigator.geolocation.getCurrentPosition(
 
             function(position) {
 
                 document.getElementById("latitude").value =
-                position.coords.latitude;
+                    position.coords.latitude;
 
                 document.getElementById("longitude").value =
-                position.coords.longitude;
+                    position.coords.longitude;
 
                 status.innerText =
-                "Location captured successfully!";
+                    "Location captured successfully!";
 
             },
 
             function(error) {
                 status.innerText =
-                "Location permission denied or unavailable.";
+                    "Location permission denied or unavailable.";
             }
         );
 
     } else {
         status.innerText =
-        "Geolocation is not supported.";
+            "Geolocation is not supported.";
     }
 }
 </script>
-
-        <button type="submit">
-            Register Now
-        </button>
-
-    </form>
-
-</section>
 
 </body>
 </html>

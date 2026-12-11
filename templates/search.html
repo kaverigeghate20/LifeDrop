@@ -1,22 +1,192 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Find Donors - LifeDrop</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <title>Find Donors | LifeDrop</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f7;
+            color: #34252b;
+        }
+
+        header {
+            background: #b5123b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ffe0e8, #fff8f8);
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            color: #a20d35;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #76666c;
+        }
+
+        .search-box {
+            max-width: 650px;
+            background: white;
+            margin: -10px auto 35px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(100,0,30,0.10);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e6cbd4;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #fffafb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #b5123b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #850b2b;
+        }
+
+        .results {
+            max-width: 1000px;
+            margin: auto;
+            padding: 15px 20px 55px;
+        }
+
+        .results h2 {
+            color: #a20d35;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .donor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #f1d3dd;
+            box-shadow: 0 5px 18px rgba(100,0,30,0.07);
+        }
+
+        .blood {
+            display: inline-block;
+            background: #ffe3eb;
+            color: #a20d35;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #a20d35;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            margin: 9px 0;
+            color: #66565d;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            color: #76666c;
+        }
+
+        footer {
+            background: #28151d;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .search-box {
+                margin: 15px;
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <h2>❤️ LifeDrop</h2>
-    <nav><a href="/">Home</a></nav>
+    <a href="/">Home</a>
 </header>
 
-<section class="form-section">
+<section class="hero">
+    <h1>Find Blood Donors 🩸</h1>
+    <p>Connect with blood donors and help save lives.</p>
+</section>
 
-    <h1>Find Blood Donors</h1>
+<section class="search-box">
 
     <form method="GET">
 
@@ -24,6 +194,7 @@
 
         <select name="blood">
             <option value="">All Blood Groups</option>
+
             {% for b in ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] %}
                 <option value="{{ b }}"
                 {% if blood == b %}selected{% endif %}>
@@ -34,43 +205,64 @@
 
         <label>Enter City</label>
 
-        <input type="text" name="city"
-        placeholder="Enter city"
-        value="{{ city }}">
+        <input type="text"
+               name="city"
+               placeholder="Enter your city"
+               value="{{ city }}">
 
-        <button type="submit">Search Donors</button>
+        <button type="submit">🔍 Search Donors</button>
 
     </form>
 
 </section>
 
-<section class="about">
+<section class="results">
 
-    <h2>Search Results</h2>
+    <h2>❤️ Donor Search Results</h2>
 
     {% if donors %}
 
-        {% for donor in donors %}
+        <div class="donor-grid">
 
-            <div class="card">
-                <h3>{{ donor[1] }}</h3>
-                <p>Blood Group: {{ donor[2] }}</p>
-                <p>City: {{ donor[3] }}</p>
-            </div>
+            {% for donor in donors %}
 
-        {% endfor %}
+                <div class="card">
+
+                    <div class="blood">{{ donor[2] }}</div>
+
+                    <h3>{{ donor[1] }}</h3>
+
+                    <p>📍 <b>City:</b> {{ donor[3] }}</p>
+
+                    <p>🩸 <b>Blood Group:</b> {{ donor[2] }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
 
     {% elif blood or city %}
 
-        <p>No matching donors found.</p>
+        <div class="empty">
+            <h3>No Matching Donors Found</h3>
+            <p>Try another blood group or city.</p>
+        </div>
 
     {% else %}
 
-        <p>Select a blood group or enter a city to search.</p>
+        <div class="empty">
+            <h3>Find Your Blood Donor</h3>
+            <p>Select a blood group or enter a city to search.</p>
+        </div>
 
     {% endif %}
 
 </section>
+
+<footer>
+    ❤️ LifeDrop | Donate Blood, Save Lives.
+</footer>
 
 </body>
 </html>
