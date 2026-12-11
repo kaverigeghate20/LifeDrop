@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LifeDrop</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>❤️ LifeDrop Admin</h2>
+    <a href="/admin-logout" class="btn">🚪 Logout</a>
+    <p>Blood Donation Network</p>
+</header>
+
+<section class="about">
+
+    <h1>Admin Dashboard</h1>% if requests %}
+    
+    <h2>Emergency Blood Requests</h2>
+
+    {% if requests %}
+
+        {% for item in requests %}
+
+        <div class="card">
+            <h3>{{ item.name }}</h3>
+
+            <p>Blood Group: {{ item.blood }}</p>
+            <p>City: {{ item.city }}</p>
+            <p>Hospital: {{ item.hospital }}</p>
+            <p>Blood Units: {{ item.units }}</p>
+            <p>Details: {{ item.details }}</p>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No blood requests available.</p>
+
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+
+</section>
+
+</body>
+</html>

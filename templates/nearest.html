@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearest Donors - LifeDrop</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>❤️ LifeDrop</h2>
+</header>
+
+<section class="about">
+
+    <h1>Nearest Blood Donors</h1>
+
+    {% if donors %}
+
+        {% for donor in donors %}
+
+        <div class="card">
+            <h3>{{ donor.name }}</h3>
+            <p>Blood Group: {{ donor.blood }}</p>
+            <p>City: {{ donor.city }}</p>
+            <p>Distance: {{ donor.distance }} km</p>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No matching donors found.</p>
+
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+
+</section>
+
+</body>
+</html>

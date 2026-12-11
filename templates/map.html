@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Donors - LifeDrop</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #fff5f5;
+        }
+
+        header {
+            background: #c9184a;
+            padding: 15px;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #map {
+            height: 500px;
+            margin: 20px;
+            border-radius: 12px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            color: #c9184a;
+            margin: 20px;
+        }
+
+        #message {
+            text-align: center;
+            color: #c9184a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>❤️ LifeDrop</h2>
+</header>
+
+<h1>Nearby Blood Donors</h1>
+
+<div id="map"></div>
+
+<p id="message"></p>
+
+<a href="/">Back to Home</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// Donor data from Python
+const donors = {{ donors | tojson }};
+
+// Create map
+const map = L.map('map').setView([20.5937, 78.9629], 5);
+
+// OpenStreetMap
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '&copy; OpenStreetMap contributors'
+    }
+).addTo(map);
+
+// Store donor locations
+const locations = [];
+
+// Display donor markers
+donors.forEach(function(donor) {
+
+    const lat = Number(donor.latitude);
+    const lon = Number(donor.longitude);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+        return;
+    }
+
+    const marker = L.marker([lat, lon]).addTo(map);
+
+    marker.bindPopup(
+        "<b>Name:</b> " + donor.name +
+        "<br><b>Blood Group:</b> " + donor.blood +
+        "<br><b>City:</b> " + donor.city
+    );
+
+    locations.push([lat, lon]);
+
+});
+
+// Zoom to donor locations
+if (locations.length > 0) {
+
+    map.fitBounds(locations, {
+        padding: [30, 30]
+    });
+
+    document.getElementById("message").innerText =
+        donors.length + " donor location(s) found.";
+
+} else {
+
+    document.getElementById("message").innerText =
+        "No donor locations found. Please register with GPS location.";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Blood Request - LifeDrop</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>❤️ LifeDrop</h2>
+    <p>Emergency Blood Request</p>
+</header>
+
+<section class="about">
+
+    <h1>Request Blood</h1>
+    <p>Fill the details to request blood.</p>
+
+    <form action="/request" method="POST">
+
+        <label>Your Name:</label><br>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="tel" name="phone" required>
+        <br><br>
+
+        <label>Blood Group:</label><br>
+        <select name="blood" required>
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+        <br><br>
+
+        <label>City:</label><br>
+        <input type="text" name="city" required>
+        <br><br>
+
+        <label>Hospital Name:</label><br>
+        <input type="text" name="hospital" required>
+        <br><br>
+
+        <label>Blood Units Required:</label><br>
+        <input type="number" name="units" min="1" required>
+        <br><br>
+
+        <label>Additional Details:</label><br>
+        <textarea name="details"></textarea>
+        <br><br>
+
+        <button type="submit">
+            Submit Blood Request
+        </button>
+
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</section>
+
+</body>
+</html>

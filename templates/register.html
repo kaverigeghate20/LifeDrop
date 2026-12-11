@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Registration - LifeDrop</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>❤️ LifeDrop</h2>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<section class="form-section">
+
+    <h1>Donor Registration</h1>
+
+    <p>Register yourself and help save lives!</p>
+
+    {% if message %}
+        <h3>{{ message }}</h3>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+        placeholder="Enter your name" required>
+
+        <label>Age</label>
+        <input type="number" name="age"
+        min="18" max="65" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="phone"
+        pattern="[0-9]{10}"
+        placeholder="Enter 10 digit mobile number"
+        required>
+
+        <label>Blood Group</label>
+        <select name="blood" required>
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+
+        <label>City</label>
+        <input type="text" name="city"
+        placeholder="Enter your city" required>
+
+        <hr>
+
+<h3>📍 Donor Location</h3>
+
+<p>Share your approximate location (optional).</p>
+
+<label>
+    <input type="checkbox"
+    name="location_consent"
+    value="yes"
+    id="locationConsent">
+
+    I agree to share my approximate location.
+</label>
+
+<input type="hidden" name="latitude" id="latitude">
+<input type="hidden" name="longitude" id="longitude">
+
+<button type="button" onclick="getLocation()">
+    Use My Current Location
+</button>
+
+<p id="locationStatus"></p>
+
+<script>
+function getLocation() {
+
+    const consent =
+    document.getElementById("locationConsent");
+
+    const status =
+    document.getElementById("locationStatus");
+
+    if (!consent.checked) {
+        status.innerText =
+        "Please give location consent first.";
+        return;
+    }
+
+    if (navigator.geolocation) {
+
+        status.innerText = "Getting location...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                document.getElementById("latitude").value =
+                position.coords.latitude;
+
+                document.getElementById("longitude").value =
+                position.coords.longitude;
+
+                status.innerText =
+                "Location captured successfully!";
+
+            },
+
+            function(error) {
+                status.innerText =
+                "Location permission denied or unavailable.";
+            }
+        );
+
+    } else {
+        status.innerText =
+        "Geolocation is not supported.";
+    }
+}
+</script>
+
+        <button type="submit">
+            Register Now
+        </button>
+
+    </form>
+
+</section>
+
+</body>
+</html>
